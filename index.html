@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dunya Market</title>
+  <meta name="description" content="Browse everything we sell. Pickup or delivery, pay cash or e-transfer when you get your item.">
+  <meta name="theme-color" content="#138A4E">
+  <meta property="og:title" content="Dunya Market — see everything we sell">
+  <meta property="og:description" content="Browse all our items and message us on Messenger. Pay cash or e-transfer at pickup.">
+  <meta property="og:image" content="logo.svg">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="demoBanner" class="demo-banner" hidden>Preview mode: these are sample items. Follow SETUP.md to connect your Google Sheet.</div>
+
+  <header class="top" id="top">
+    <div class="brand">
+      <img src="logo.svg" alt="" class="brand-logo" width="40" height="40">
+      <div class="brand-text">
+        <h1 id="shopName">Dunya Market</h1>
+        <p id="shopTagline" class="tagline"></p>
+      </div>
+      <button class="icon-btn" id="shareShopBtn" aria-label="Share this shop">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+      </button>
+    </div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="Search items" autocomplete="off" enterkeyhint="search" aria-label="Search items">
+      <button id="clearSearch" class="clear" aria-label="Clear search" hidden>×</button>
+    </label>
+    <nav class="chips" id="chips" aria-label="Categories"></nav>
+  </header>
+
+  <main>
+    <!-- SHOP -->
+    <section id="viewShop" class="view">
+      <div class="trust" id="trustStrip">
+        <div class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Pickup in <b id="pickupArea">Ajax</b></span></div>
+        <div class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg><span>Delivery for a fee</span></div>
+        <div class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span>Cash or e-transfer</span></div>
+      </div>
+
+      <section id="recentSection" class="rail-section" hidden>
+        <div class="section-head"><h2>You looked at</h2></div>
+        <div class="rail" id="recentRail"></div>
+      </section>
+
+      <section id="forYouSection" class="rail-section" hidden>
+        <div class="section-head"><h2>Picked for you</h2></div>
+        <div class="rail" id="forYouRail"></div>
+      </section>
+
+      <section id="newSection" class="rail-section" hidden>
+        <div class="section-head"><h2>Just added</h2></div>
+        <div class="rail" id="newRail"></div>
+      </section>
+
+      <div class="list-head">
+        <h2 id="resultsTitle">All items</h2>
+        <div class="list-tools">
+          <select id="priceSelect" aria-label="Price range">
+            <option value="any">Any price</option>
+            <option value="u10">Under $10</option>
+            <option value="10-25">$10 to $25</option>
+            <option value="25-50">$25 to $50</option>
+            <option value="50+">$50 and up</option>
+          </select>
+          <select id="sortSelect" aria-label="Sort items">
+            <option value="best" hidden>Best match</option>
+            <option value="new">Newest</option>
+            <option value="priceAsc">Price: low to high</option>
+            <option value="priceDesc">Price: high to low</option>
+          </select>
+          <label class="toggle"><input type="checkbox" id="hideSold"><span>Hide sold</span></label>
+        </div>
+      </div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+      <div class="empty" id="emptyState" hidden></div>
+      <section id="similarSection" class="similar" hidden>
+        <h2 id="similarTitle">Similar matches</h2>
+        <div class="grid" id="similarGrid"></div>
+      </section>
+
+      <section class="how">
+        <h2>How buying works</h2>
+        <ol>
+          <li><b>Find something you like</b> and tap Message.</li>
+          <li><b>We reply on Messenger</b> to set a pickup time or delivery.</li>
+          <li><b>Check the item in person</b> before you pay.</li>
+          <li><b>Pay cash or e-transfer</b> once you're happy with it.</li>
+        </ol>
+        <p class="how-note">We never ask for card numbers or payment online.</p>
+      </section>
+
+      <footer class="foot">
+        <p id="aboutText"></p>
+        <button class="link-btn" id="ownerLink">Owner</button>
+      </footer>
+    </section>
+
+    <!-- SAVED -->
+    <section id="viewSaved" class="view" hidden>
+      <div class="page-head"><h2>Saved items</h2><p class="muted">Tap the heart on any item to keep it here.</p></div>
+      <div class="grid" id="savedGrid"></div>
+      <div class="empty" id="savedEmpty" hidden>
+        <p>Nothing saved yet.</p>
+        <button class="btn btn-ghost" data-go="shop">Browse items</button>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="viewContact" class="view" hidden>
+      <div class="page-head">
+        <h2>Message us</h2>
+        <p class="muted">The fastest way to reach us is Messenger. We usually reply within a few hours.</p>
+      </div>
+      <div class="contact-actions" id="contactActions"></div>
+      <form class="card form" id="contactForm" novalidate>
+        <h3>Or leave a message here</h3>
+        <label>Your name<input name="name" autocomplete="name" maxlength="80"></label>
+        <label>Phone or email, so we can reply<input name="contact" autocomplete="tel" maxlength="120"></label>
+        <label id="aboutItemLabel" hidden>About<input name="itemTitle" readonly></label>
+        <label>Message<textarea name="text" rows="4" maxlength="2000" required placeholder="Hi! Is this still available?"></textarea></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-primary" type="submit">Send message</button>
+        <p class="form-status" id="contactStatus" role="status"></p>
+      </form>
+      <div class="card info-card">
+        <h3>Pickup and delivery</h3>
+        <p>Pickup in <b class="js-area">Ajax</b>. We'll send the exact address on Messenger when you're ready to come.</p>
+        <p class="js-delivery"></p>
+        <h3>Paying</h3>
+        <p>Cash or e-transfer when you receive the item, after you've checked it.</p>
+      </div>
+    </section>
+
+    <!-- OWNER -->
+    <section id="viewOwner" class="view" hidden>
+      <div id="ownerLogin" class="card form owner-login">
+        <img src="logo.svg" alt="" width="56" height="56">
+        <h2>Owner sign in</h2>
+        <p class="muted">Only the shop owner can add or change items.</p>
+        <form id="loginForm">
+          <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+          <button class="btn btn-primary" type="submit">Sign in</button>
+          <p class="form-status" id="loginStatus" role="status"></p>
+        </form>
+      </div>
+
+      <div id="ownerPanel" hidden>
+        <div class="owner-bar">
+          <h2>Your items</h2>
+          <div class="owner-bar-actions">
+            <button class="btn btn-small btn-ghost" id="settingsBtn">Settings</button>
+            <button class="btn btn-small btn-ghost" id="logoutBtn">Sign out</button>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" id="addItemBtn">+ Add item</button>
+        <label class="search owner-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="ownerSearch" type="search" placeholder="Find one of your items" aria-label="Find one of your items">
+        </label>
+        <div id="ownerList" class="owner-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ITEM SHEET -->
+  <div class="sheet" id="itemSheet" role="dialog" aria-modal="true" aria-labelledby="itemTitle" hidden>
+    <div class="sheet-inner" id="itemInner"></div>
+    <div class="buybar" id="buyBar"></div>
+  </div>
+
+  <!-- EDITOR SHEET -->
+  <div class="sheet" id="editorSheet" role="dialog" aria-modal="true" aria-labelledby="editorTitle" hidden>
+    <div class="sheet-inner">
+      <div class="sheet-head">
+        <button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+        <h2 id="editorTitle">Add item</h2>
+        <span></span>
+      </div>
+      <form id="editorForm" class="form editor" novalidate>
+        <p class="muted small">Same fields as Facebook Marketplace. Use Copy to paste each one into your listing.</p>
+        <div class="photo-picker">
+          <div class="photo-list" id="photoList"></div>
+          <div class="photo-btns" id="photoBtns">
+            <label class="photo-add">
+              <input type="file" accept="image/*" capture="environment" id="cameraInput">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+              <span>Take photo</span>
+            </label>
+            <label class="photo-add">
+              <input type="file" accept="image/*" multiple id="photoInput">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9.5" r="1.5"/></svg>
+              <span>From gallery</span>
+            </label>
+          </div>
+          <p class="muted small" id="photoHint">Up to 10 photos, same as Facebook. The first photo is the cover.</p>
+          <div class="video-box" id="videoBox"></div>
+          <label class="photo-add video-add" id="videoAdd">
+            <input type="file" accept="video/*" id="videoInput">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg>
+            <span>Add a video (up to 1 minute)</span>
+          </label>
+        </div>
+        <div class="field"><label for="fTitle">Title</label><div class="with-copy"><input id="fTitle" name="title" maxlength="150" required><button type="button" class="copy" data-copy="fTitle">Copy</button></div></div>
+        <div class="field"><label for="fPrice">Price</label><div class="with-copy"><input id="fPrice" name="price" inputmode="decimal" placeholder="$"><button type="button" class="copy" data-copy="fPrice">Copy</button></div></div>
+        <div class="field-row">
+          <div class="field"><label for="fCategory">Category</label><select id="fCategory" name="category"></select>
+            <input id="fNewCategory" class="new-cat" placeholder="New category name" maxlength="40" hidden aria-label="New category name"></div>
+          <div class="field"><label for="fCondition">Condition</label>
+            <select id="fCondition" name="condition">
+              <option>New</option><option>Used – like new</option><option>Used – good</option><option>Used – fair</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="fDescription">Description</label><div class="with-copy col"><textarea id="fDescription" name="description" rows="6" maxlength="5000"></textarea><button type="button" class="copy" data-copy="fDescription">Copy</button></div></div>
+        <div class="field"><label for="fStatus">Status</label>
+          <div class="seg" id="fStatus">
+            <label><input type="radio" name="status" value="available" checked><span>Available</span></label>
+            <label><input type="radio" name="status" value="pending"><span>Pending</span></label>
+            <label><input type="radio" name="status" value="sold"><span>Sold</span></label>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-block" id="copyAllBtn">Copy title, price and description together</button>
+        <div class="editor-actions">
+          <button type="button" class="btn btn-danger" id="deleteBtn" hidden>Delete</button>
+          <button type="submit" class="btn btn-primary" id="saveBtn">Save item</button>
+        </div>
+        <p class="form-status" id="editorStatus" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- SETTINGS SHEET -->
+  <div class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+    <div class="sheet-inner">
+      <div class="sheet-head">
+        <button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+        <h2 id="settingsTitle">Shop settings</h2>
+        <span></span>
+      </div>
+      <form id="settingsForm" class="form editor">
+        <label>Shop name<input name="shopName" maxlength="60"></label>
+        <label>Short tagline<input name="tagline" maxlength="80"></label>
+        <label>Messenger username<input name="messenger" placeholder="e.g. sdealsajax (from m.me/sdealsajax)"></label>
+        <label>Phone for text messages (optional)<input name="phone" inputmode="tel"></label>
+        <label>WhatsApp number with country code (optional)<input name="whatsapp" inputmode="tel" placeholder="e.g. 14165551234"></label>
+        <label>Pickup area shown to buyers<input name="pickupArea" placeholder="Ajax, ON — area only, never your address"></label>
+        <label>Delivery note<textarea name="deliveryNote" rows="2"></textarea></label>
+        <label>About the shop<textarea name="about" rows="3"></textarea></label>
+        <div class="field"><span class="flabel">Categories</span>
+          <div class="cat-list" id="catList"></div>
+          <div class="with-copy"><input id="catNew" placeholder="Add a category, e.g. Stationery" maxlength="40"><button type="button" class="copy" id="catAddBtn">Add</button></div>
+          <input type="hidden" name="categories">
+        </div>
+        <label>Email for buyer messages (private)<input name="email" type="email"></label>
+        <button class="btn btn-primary" type="submit">Save settings</button>
+        <p class="form-status" id="settingsStatus" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <nav class="tabbar" id="tabbar" aria-label="Main">
+    <button data-go="shop" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1.2 12.1a2 2 0 0 1-2 1.9H7.2a2 2 0 0 1-2-1.9zM9 7a3 3 0 0 1 6 0"/></svg><span>Shop</span></button>
+    <button data-go="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Saved</span><i class="count" id="savedCount" hidden></i></button>
+    <button data-go="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span>Message us</span></button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="lib.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
