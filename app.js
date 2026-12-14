@@ -4,7 +4,7 @@
    2) Leave it empty to run in preview mode (sample items,
       owner password: demo, changes saved only on this phone).
    ========================================================= */
-const API_URL = '';
+const API_URL = 'https://script.google.com/macros/s/AKfycbyBxV08qRZ2nt3SnITXbMXGJjviwIKvj2sIuF1YHRWqIduGoAgcKtHVUzFnZY1e0ROUxw/exec';
 
 (function () {
   'use strict';
